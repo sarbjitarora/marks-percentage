@@ -1,0 +1,10 @@
+{
+  "name": "ScorePilot – Class X Percentage Simulator",
+  "short_name": "ScorePilot",
+  "description": "Estimate Class X board exam percentage.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fc",
+  "theme_color": "#172554",
+  "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="Estimate your Class X board exam percentage with board and internal marks.">
+  <title>Class X Percentage Simulator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">%</span><span>ScorePilot <small>CLASS X</small></span></div>
+    <button id="resetBtn" class="button button-ghost" type="button">Reset</button>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">BOARD EXAM ESTIMATOR</p>
+      <h1>Your marks.<br><span>Your possible result.</span></h1>
+      <p class="intro-copy">Enter your expected board and internal marks. Your overall score updates instantly as you experiment.</p>
+    </section>
+
+    <section class="summary-grid" aria-live="polite">
+      <article class="summary-card main-score">
+        <div class="summary-label">Estimated percentage</div>
+        <div class="big-number" id="percentage">—<span>%</span></div>
+        <div class="summary-foot" id="scoreLine">Add your marks to see your estimate</div>
+      </article>
+      <article class="summary-card">
+        <div class="summary-label">Total marks</div>
+        <div class="metric" id="totalMarks">0 <small>/ 500</small></div>
+        <div class="summary-foot">Across <span id="subjectCount">5</span> subjects</div>
+      </article>
+      <article class="summary-card">
+        <div class="summary-label">Average per subject</div>
+        <div class="metric" id="averageMarks">0<small>/ 100</small></div>
+        <div class="summary-foot">Board + internal</div>
+      </article>
+    </section>
+
+    <section class="panel subjects-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">MARKS ENTRY</p><h2>Subject breakdown</h2></div>
+        <span class="pill">80 + 20 = 100</span>
+      </div>
+      <div class="table-head"><span>SUBJECT</span><span>BOARD <small>/ 80</small></span><span>INTERNAL <small>/ 20</small></span><span>TOTAL</span><span></span></div>
+      <div id="subjects" class="subject-list"></div>
+      <button id="addSubjectBtn" class="add-subject" type="button"><span>＋</span> Add another subject</button>
+      <p class="hint">Enter whole or decimal marks. Board marks must be 0–80 and internal marks 0–20.</p>
+    </section>
+
+    <section class="lower-grid">
+      <section class="panel target-panel">
+        <p class="eyebrow">SET A GOAL</p>
+        <h2>Target percentage</h2>
+        <p class="muted">See how many marks you need across your remaining subjects to reach your target.</p>
+        <div class="target-controls">
+          <label for="targetInput">I am aiming for</label>
+          <div class="target-input-wrap"><input id="targetInput" type="number" min="0" max="100" step="0.5" value="90"><span>%</span></div>
+        </div>
+        <div class="target-result" id="targetResult" aria-live="polite">Enter marks to calculate your target.</div>
+      </section>
+
+      <section class="panel insight-panel">
+        <p class="eyebrow">QUICK INSIGHT</p>
+        <h2>What moves your score?</h2>
+        <p class="muted">Every additional mark in any subject adds equally to your aggregate.</p>
+        <div class="insight-row"><span class="insight-icon">＋</span><div><strong>5 extra marks</strong><small>Raises your overall percentage by <b id="fiveMarkImpact">1.0</b> percentage point (with 5 subjects).</small></div></div>
+        <div class="insight-row"><span class="insight-icon">↗</span><div><strong>Internal marks matter</strong><small>20 marks per subject are already part of the 100-mark total.</small></div></div>
+      </section>
+    </section>
+
+    <footer><span>ScorePilot · Class X</span><span>Your entries stay in this browser.</span></footer>
+  </main>
+  <template id="subjectTemplate">
+    <div class="subject-row">
+      <input class="subject-name" type="text" aria-label="Subject name" maxlength="32">
+      <label class="mark-field"><span class="mobile-label">Board / 80</span><input class="board-mark" type="number" min="0" max="80" step="0.5" placeholder="—" inputmode="decimal" aria-label="Board marks out of 80"></label>
+      <label class="mark-field"><span class="mobile-label">Internal / 20</span><input class="internal-mark" type="number" min="0" max="20" step="0.5" placeholder="—" inputmode="decimal" aria-label="Internal marks out of 20"></label>
+      <strong class="subject-total">—</strong>
+      <button class="remove-subject" type="button" aria-label="Remove subject" title="Remove subject">×</button>
+    </div>
+  </template>
+  <script src="app.js"></script>
+</body>
+</html>
