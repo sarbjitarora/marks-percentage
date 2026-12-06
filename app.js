@@ -87,6 +87,24 @@
     document.getElementById("fiveMarkImpact").textContent = (5/count).toFixed(1);
   }
 
+  const HINT_DEFAULT = "Enter whole or decimal marks. Board marks must be 0–80 and internal marks 0–20.";
+  let hintTimer = null;
+  function flashHint(text) {
+    const hint = document.getElementById("marksHint");
+    hint.textContent = text;
+    if (hintTimer) clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => { hint.textContent = HINT_DEFAULT; }, 4000);
+  }
+
+  document.getElementById("copyAllBtn").addEventListener("click", () => {
+    const first = subjects[0];
+    if (first.board === "" && first.internal === "") {
+      flashHint("Enter marks in the first subject first, then use Copy to all.");
+      return;
+    }
+    subjects.forEach(s => { s.board = first.board; s.internal = first.internal; });
+    render(); save();
+  });
   document.getElementById("addSubjectBtn").addEventListener("click", () => {
     subjects.push({name:`Subject ${subjects.length+1}`,board:"",internal:""});
     render(); save();

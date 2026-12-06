@@ -6,6 +6,7 @@ A static, mobile-first marks calculator. No backend, account, database, build st
 - Board marks out of 80 and internal marks out of 20 for each subject
 - Live subject totals, aggregate marks, average, and percentage
 - Add/remove subjects and rename the defaults
+- Copy the first subject's board and internal marks to every subject with one click
 - Target percentage calculator for unfilled subjects
 - Input validation, reset, and local browser persistence
 - PWA manifest and service worker for install/offline support when hosted over HTTPS

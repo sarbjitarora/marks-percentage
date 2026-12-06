@@ -48,8 +48,11 @@
       </div>
       <div class="table-head"><span>SUBJECT</span><span>BOARD <small>/ 80</small></span><span>INTERNAL <small>/ 20</small></span><span>TOTAL</span><span></span></div>
       <div id="subjects" class="subject-list"></div>
-      <button id="addSubjectBtn" class="add-subject" type="button"><span>＋</span> Add another subject</button>
-      <p class="hint">Enter whole or decimal marks. Board marks must be 0–80 and internal marks 0–20.</p>
+      <div class="subject-actions">
+        <button id="copyAllBtn" class="add-subject" type="button" title="Copy the first subject's board and internal marks to every subject">Copy to all</button>
+        <button id="addSubjectBtn" class="add-subject" type="button"><span>＋</span> Add another subject</button>
+      </div>
+      <p class="hint" id="marksHint">Enter whole or decimal marks. Board marks must be 0–80 and internal marks 0–20.</p>
     </section>
 
     <section class="lower-grid">
